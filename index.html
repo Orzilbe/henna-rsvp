@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>אישור הגעה - החינה של שי וסרגיי</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --maroon: #800000;
+            --cream: #fffdf5;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--cream);
+            color: #333;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            max-width: 500px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px;
+            text-align: center;
+            border: 2px solid var(--gold);
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Amatic SC', cursive;
+            font-size: 3.5rem;
+            color: var(--maroon);
+            margin-bottom: 10px;
+        }
+
+        .details {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .gold-divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            margin: 20px 0;
+        }
+
+        .form-group {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"], 
+        input[type="number"], 
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            background-color: var(--maroon);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #a00000;
+            transform: scale(1.02);
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>שי & סרגיי</h1>
+    <p style="font-size: 1.5rem; color: var(--gold);">חוגגים חינה!</p>
+    
+    <div class="gold-divider"></div>
+
+    <div class="details">
+        <strong>יום חמישי | 12.03.26 | 19:00</strong><br>
+        נחל מודיעין 10, כפר האורנים
+    </div>
+
+    <form id="rsvpForm" action="https://formspree.io/f/mpqywbpo" method="POST">
+        
+        <div class="form-group">
+            <label for="name">שם מלא:</label>
+            <input type="text" id="name" name="name" required placeholder="איך קוראים לכם?">
+        </div>
+
+        <div class="form-group">
+            <label>האם תגיעו?</label>
+            <div class="radio-group">
+                <label><input type="radio" name="attendance" value="מגיע/ה" required> מגיע/ה בשמחה</label>
+                <label><input type="radio" name="attendance" value="לא מגיע/ה"> לצערי לא</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="guests">מספר אורחים (כולל אותך):</label>
+            <input type="number" id="guests" name="guests" min="1" max="10" value="1">
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">שלחו אישור הגעה</button>
+    </form>
+
+    <div class="footer">
+        מחכים לראותכם! ❤️
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('rsvpForm');
+    
+    form.addEventListener('submit', function(e) {
+        // צבעי זהב לקונפטי
+        const colors = ['#d4af37', '#f4e0a6', '#b8860b', '#ffffff'];
+        
+        // הפעלת האנימציה
+        confetti({
+            particleCount: 150,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: colors
+        });
+
+        // השהייה קלה כדי שהאורחים יראו את האנימציה לפני שהדף עובר ל-Formspree
+        // אם את רוצה שהשליחה תהיה מיידית, אפשר להוריד את ה-setTimeout
+    });
+</script>
+
+</body>
+</html>
